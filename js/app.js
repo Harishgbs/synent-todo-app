@@ -29,6 +29,7 @@
   const modalConfirm = $('#modal-confirm');
   const modalCancel = $('#modal-cancel');
   const toast = $('#toast');
+  const themeToggle = $('#theme-toggle');
 
   let deleteTargetId = null;
 
@@ -346,6 +347,39 @@
   });
 
   clearCompletedBtn.addEventListener('click', clearCompleted);
+
+  // ============================================================
+  // Theme
+  // ============================================================
+  const THEME_KEY = 'synent_todo_theme';
+
+  function getSavedTheme() {
+    try {
+      return localStorage.getItem(THEME_KEY);
+    } catch { return null; }
+  }
+
+  function saveTheme(theme) {
+    try { localStorage.setItem(THEME_KEY, theme); } catch { }
+  }
+
+  function setTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    themeToggle.setAttribute('aria-label', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+    saveTheme(theme);
+  }
+
+  const savedTheme = getSavedTheme();
+  if (savedTheme === 'light') {
+    setTheme('light');
+  } else {
+    setTheme('dark');
+  }
+
+  themeToggle.addEventListener('click', function () {
+    const current = document.documentElement.getAttribute('data-theme');
+    setTheme(current === 'light' ? 'dark' : 'light');
+  });
 
   // ============================================================
   // Loading
