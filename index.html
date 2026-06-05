@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Synent Todo — A modern task management application built with vanilla JavaScript.">
+  <meta name="theme-color" content="#0a0a1a">
+  <title>Synent Todo — Task Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="app" role="application">
+    <header class="app__header">
+      <div class="container">
+        <div class="app__brand">
+          <div class="app__logo" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <div>
+            <h1 class="app__title">Synent Todo</h1>
+            <p class="app__subtitle">Stay organized. Stay productive.</p>
+          </div>
+        </div>
+        <div class="app__theme" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </div>
+      </div>
+    </header>
+
+    <main class="app__main">
+      <div class="container">
+        <div class="app__card">
+          <!-- Stats Bar -->
+          <div class="stats" role="status" aria-live="polite">
+            <div class="stat">
+              <span class="stat__number" id="total-counter">0</span>
+              <span class="stat__label">Total</span>
+            </div>
+            <div class="stat">
+              <span class="stat__number stat__number--active" id="active-counter">0</span>
+              <span class="stat__label">Active</span>
+            </div>
+            <div class="stat">
+              <span class="stat__number stat__number--completed" id="completed-counter">0</span>
+              <span class="stat__label">Done</span>
+            </div>
+          </div>
+
+          <!-- Add Task Form -->
+          <form class="task-form" id="task-form" autocomplete="off" aria-label="Add new task">
+            <div class="task-form__input-group">
+              <input
+                type="text"
+                id="task-input"
+                class="task-form__input"
+                placeholder="What needs to be done?"
+                required
+                maxlength="200"
+                autofocus
+              >
+              <button type="submit" class="task-form__submit" aria-label="Add task">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+            </div>
+          </form>
+
+          <!-- Filters -->
+          <div class="filters" role="group" aria-label="Task filters">
+            <button class="filter-btn filter-btn--active" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-btn" data-filter="active" aria-pressed="false">Active</button>
+            <button class="filter-btn" data-filter="completed" aria-pressed="false">Completed</button>
+            <button class="filter-btn filter-btn--clear" id="clear-completed" aria-label="Clear completed tasks">Clear Done</button>
+          </div>
+
+          <!-- Task List -->
+          <div class="task-list" id="task-list" role="list" aria-label="Task list">
+            <!-- Empty State (shown by JS when no tasks) -->
+            <div class="empty-state" id="empty-state">
+              <div class="empty-state__icon" aria-hidden="true">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              </div>
+              <h2 class="empty-state__title">No tasks yet</h2>
+              <p class="empty-state__desc">Add a task above to get started.</p>
+            </div>
+            <div class="empty-state empty-state--filter" id="empty-filter">
+              <div class="empty-state__icon" aria-hidden="true">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </div>
+              <h2 class="empty-state__title">No tasks match</h2>
+              <p class="empty-state__desc">Try switching to a different filter.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal">
+      <div class="modal__icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <h2 class="modal__title" id="modal-title">Delete task?</h2>
+      <p class="modal__desc" id="modal-desc">This action cannot be undone.</p>
+      <div class="modal__actions">
+        <button class="btn btn--cancel" id="modal-cancel">Cancel</button>
+        <button class="btn btn--danger" id="modal-confirm">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="alert" aria-live="assertive" hidden></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
