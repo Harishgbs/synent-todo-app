@@ -48,6 +48,9 @@
               <span class="stat__number stat__number--completed" id="completed-counter">0</span>
               <span class="stat__label">Done</span>
             </div>
+            <div class="stats__progress" aria-hidden="true">
+              <div class="stats__progress-bar" id="progress-bar" style="width: 0%"></div>
+            </div>
           </div>
 
           <!-- Add Task Form -->
@@ -67,6 +70,7 @@
               </button>
             </div>
           </form>
+          <p class="task-form__hint" aria-hidden="true">Press <kbd>Enter</kbd> to add</p>
 
           <!-- Filters -->
           <div class="filters" role="group" aria-label="Task filters">

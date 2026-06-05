@@ -24,6 +24,7 @@
   const completedCounter = $('#completed-counter');
   const filterBtns = $$('.filter-btn');
   const clearCompletedBtn = $('#clear-completed');
+  const progressBar = $('#progress-bar');
   const modalOverlay = $('#modal-overlay');
   const modalConfirm = $('#modal-confirm');
   const modalCancel = $('#modal-cancel');
@@ -133,6 +134,10 @@
     totalCounter.textContent = tasks.length;
     activeCounter.textContent = active;
     completedCounter.textContent = completed;
+
+    // Progress bar
+    const pct = tasks.length > 0 ? Math.round((completed / tasks.length) * 100) : 0;
+    progressBar.style.width = pct + '%';
 
     // Render tasks
     const existing = taskList.querySelectorAll('.task-item');
