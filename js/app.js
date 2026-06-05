@@ -343,9 +343,21 @@
   clearCompletedBtn.addEventListener('click', clearCompleted);
 
   // ============================================================
+  // Loading
+  // ============================================================
+  const appCard = $('.app__card');
+  appCard.classList.add('app__card--loading');
+
+  // ============================================================
   // Init
   // ============================================================
   tasks = loadTasks();
   render();
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      appCard.classList.remove('app__card--loading');
+    });
+  });
 
 })();
