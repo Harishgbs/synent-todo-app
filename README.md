@@ -2,7 +2,7 @@
 
 A production-quality task management application built with vanilla JavaScript, HTML5, and CSS3. Designed with a modern SaaS aesthetic, glassmorphism UI, and full localStorage persistence.
 
-> **Live Demo:** [Clcik Here](https://harishgbs.github.io/synent-todo-app/)
+> **Live Demo:** [Click Here](https://harishgbs.github.io/synent-todo-app/)
 
 ---
 
